@@ -63,6 +63,59 @@
       margin-top: -15px;
       margin-bottom: 30px;
     }
+    /* Slider / Carrusel de recuerdos */
+    .slider-contenedor {
+      position: relative;
+      max-width: 340px;
+      margin: 30px auto;
+      border: 2px solid #000000;
+      padding: 10px;
+      background: #ffffff;
+      box-shadow: 4px 4px 0px #000000;
+      text-align: center;
+    }
+
+    .slide {
+      display: none;
+    }
+
+    .slide.activo {
+      display: block;
+    }
+
+    .slide img {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .slide-texto {
+      font-size: 14px;
+      color: #444444;
+      margin: 5px 0 10px 0;
+    }
+
+    .slider-botones {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .btn-slider {
+      background: #ffffff;
+      border: 2px solid #000000;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    .btn-slider:active {
+      background: #000000;
+      color: #ffffff;
+    }
 
     /* Caja de Spotify al final */
     .spotify-box {
@@ -150,6 +203,124 @@
       </p>
       <img src="sixseven.gif" alt="Doodle final" class="doodle">
     </div>
+
+    
+    <div class="bloque">
+      <p>
+        Los matches, los videos, las películas, los juegos que jugamos juntos, todo. fue muy
+        increíble y espero que no se acaben pronto si me das permiso.
+      </p>
+    </div>
+        <!-- SLIDER DE RECUERDOS (12 FOTOS) -->
+    <div class="bloque">
+      <div class="slider-contenedor">
+        
+        <!-- Foto 1 (lleva "activo") -->
+        <div class="slide activo">
+          <img src="IMG_3445.jpeg" alt="Recuerdo 1">
+          <p class="slide-texto">recuerdo 1 ♡</p>
+        </div>
+
+        <!-- Foto 2 -->
+        <div class="slide">
+          <img src="IMG_0537.png" alt="Recuerdo 2">
+          <p class="slide-texto">recuerdo 2</p>
+        </div>
+
+        <!-- Foto 3 -->
+        <div class="slide">
+          <img src="IMG_7600.jpeg" alt="Recuerdo 3">
+          <p class="slide-texto">recuerdo 3</p>
+        </div>
+
+        <!-- Foto 4 -->
+        <div class="slide">
+          <img src="IMG_0474.png" alt="Recuerdo 4">
+          <p class="slide-texto">recuerdo 4</p>
+        </div>
+
+        <!-- Foto 5 -->
+        <div class="slide">
+          <img src="IMG_6828.jpeg" alt="Recuerdo 5">
+          <p class="slide-texto">recuerdo 5</p>
+        </div>
+
+        <!-- Foto 6 -->
+        <div class="slide">
+          <img src="08-27-26-06-12-06.png" alt="Recuerdo 6">
+          <p class="slide-texto">recuerdo 6</p>
+        </div>
+
+        <!-- Foto 7 -->
+        <div class="slide">
+          <img src="08-27-26-05-03-27.png" alt="Recuerdo 7">
+          <p class="slide-texto">recuerdo 7</p>
+        </div>
+
+        <!-- Foto 8 -->
+        <div class="slide">
+          <img src="IMG_9243.jpeg" alt="Recuerdo 8">
+          <p class="slide-texto">recuerdo 8</p>
+        </div>
+
+        <!-- Foto 9 -->
+        <div class="slide">
+          <img src="IMG_9242.jpeg" alt="Recuerdo 9">
+          <p class="slide-texto">recuerdo 9</p>
+        </div>
+
+        <!-- Foto 10 -->
+        <div class="slide">
+          <img src="IMG_0367.jpeg" alt="Recuerdo 10">
+          <p class="slide-texto">recuerdo 10</p>
+        </div>
+
+        <!-- Foto 11 -->
+        <div class="slide">
+          <img src="IMG_0366.jpeg" alt="Recuerdo 11">
+          <p class="slide-texto">recuerdo 11</p>
+        </div>
+
+        <!-- Foto 12 -->
+        <div class="slide">
+          <img src="IMG_1497.png" alt="Recuerdo 12">
+          <p class="slide-texto">recuerdo 12 ♡</p>
+        </div>
+
+        <!-- Foto 12 -->
+        <div class="slide">
+          <img src="IMG_2124.jpeg" alt="Recuerdo 13">
+          <p class="slide-texto">recuerdo 12 ♡</p>
+        </div>
+        
+        <!-- Foto 12 -->
+        <div class="slide">
+          <img src="IMG_2125.jpeg" alt="Recuerdo 14">
+          <p class="slide-texto">recuerdo 12 ♡</p>
+        </div>
+        
+        <!-- Foto 12 -->
+        <div class="slide">
+          <img src="IMG_1117.png" alt="Recuerdo 15">
+          <p class="slide-texto">recuerdo 12 ♡</p>
+        </div>
+        
+        <!-- Foto 12 -->
+        <div class="slide">
+          <img src="IMG_3971.png" alt="Recuerdo 16">
+          <p class="slide-texto">recuerdo 12 ♡</p>
+        </div>
+        
+        <!-- Flechitas y contador -->
+        <div class="slider-botones">
+          <button class="btn-slider" onclick="cambiarSlide(-1)">← anterior</button>
+          <span id="contador-slide" style="font-size: 13px;">1 / 16</span>
+          <button class="btn-slider" onclick="cambiarSlide(1)">siguiente →</button>
+        </div>
+
+      </div>
+    </div>
+
     <!-- PLAYLIST DE SPOTIFY AL FINAL -->
     <div class="bloque spotify-box">
       <p><strong>te hice esta playlist:</strong></p>
@@ -180,6 +351,17 @@
     });
 
     bloques.forEach(bloque => observador.observe(bloque));
+        let indiceActual = 0;
+    const slides = document.querySelectorAll('.slide');
+    const contador = document.getElementById('contador-slide');
+
+    function cambiarSlide(direccion) {
+      slides[indiceActual].classList.remove('activo');
+      indiceActual = (indiceActual + direccion + slides.length) % slides.length;
+      slides[indiceActual].classList.add('activo');
+      contador.textContent = (indiceActual + 1) + ' / ' + slides.length;
+    }
+
   </script>
 
 </body>
